@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlayStation: Últimas Versões</title>
+    <!-- Carrega o Tailwind CSS CDN para estilização -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuração de fonte e cores para um tema escuro de videogame */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* Fundo escuro */
+            color: #e5e7eb; /* Texto claro */
+        }
+        /* Estilo para dar um efeito de neon azul (PlayStation Blue) */
+        .neon-glow {
+            box-shadow: 0 0 10px rgba(0, 112, 243, 0.6), 0 0 20px rgba(0, 112, 243, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .neon-glow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(0, 112, 243, 0.8), 0 0 30px rgba(0, 112, 243, 0.6);
+        }
+        .ps-blue {
+            color: #0070F3;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <!-- Cabeçalho Principal -->
+    <header class="text-center mb-12">
+        <h1 class="text-5xl sm:text-7xl font-extrabold mb-4 uppercase tracking-widest ps-blue">
+            PlayStation: Next Gen
+        </h1>
+        <p class="text-xl sm:text-2xl text-gray-400">
+            Explorando os Consoles, Controles e Serviços mais recentes.
+        </p>
+        <div class="h-1 w-32 bg-blue-600 mx-auto mt-4 rounded-full neon-glow"></div>
+    </header>
+    <a href="index.html" class="btn-voltar">
+        <span class="setinha">⬅</span>
+        Voltar
+    </a>
+    <!-- Container Principal dos Cards -->
+    <main class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- Card 1: Console PlayStation 5 (Versão Slim/Atualizada) -->
+        <section class="bg-gray-800 p-6 rounded-xl neon-glow border-2 border-blue-800 flex flex-col">
+            <h2 class="text-3xl font-bold mb-4 text-white">PlayStation 5</h2>
+            <p class="text-gray-400 mb-4 flex-grow">
+                O console de última geração com carregamento ultrarrápido (SSD) e imersão visual com Ray Tracing. A versão mais recente é mais fina e leve, mantendo o poder de fogo.
+            </p>
+            <div class="mb-4">
+                <!-- Imagem Placeholder do PS5 -->
+                <img src="ps5console.jpg" alt="[Imagem do Console PlayStation 5]" class="w-full h-auto rounded-lg object-cover">
+            </div>
+            <ul class="text-sm list-disc list-inside space-y-1 text-blue-300">
+                <li>SSD de 825 GB ultra-rápido</li>
+                <li>4K/120fps e Ray Tracing</li>
+                <li>Design mais compacto</li>
+            </ul>
+        </section>
+
+        <!-- Card 2: Controle DualSense (e Edge) -->
+        <section class="bg-gray-800 p-6 rounded-xl neon-glow border-2 border-blue-800 flex flex-col">
+            <h2 class="text-3xl font-bold mb-4 text-white">DualSense & Edge</h2>
+            <p class="text-gray-400 mb-4 flex-grow">
+                A evolução da interação. Apresenta feedback tátil imersivo e gatilhos adaptáveis que simulam a tensão de ações no jogo. O DualSense Edge adiciona personalização profissional.
+            </p>
+            <div class="mb-4">
+                <!-- Imagem Placeholder do DualSense -->
+                <img src="controps5.jpg" alt="[Imagem do Controle DualSense]" class="w-full h-auto rounded-lg object-cover">
+            </div>
+            <ul class="text-sm list-disc list-inside space-y-1 text-blue-300">
+                <li>Gatilhos Adaptáveis (L2/R2)</li>
+                <li>Feedback Tátil (Vibração avançada)</li>
+                <li>DualSense Edge (Paddles traseiros)</li>
+            </ul>
+        </section>
+
+        <!-- Card 3: PlayStation Portal -->
+        <section class="bg-gray-800 p-6 rounded-xl neon-glow border-2 border-blue-800 flex flex-col">
+            <h2 class="text-3xl font-bold mb-4 text-white">PlayStation Portal</h2>
+            <p class="text-gray-400 mb-4 flex-grow">
+                Um dispositivo dedicado para Remote Play. Permite jogar seus jogos de PS5 em qualquer lugar da sua casa via Wi-Fi, com a sensação autêntica do controle DualSense.
+            </p>
+            <div class="mb-4">
+                <!-- Imagem Placeholder do PS Portal -->
+                <img src="portatil.jpg" alt="[Imagem do PlayStation Portal]" class="w-full h-auto rounded-lg object-cover">
+            </div>
+            <ul class="text-sm list-disc list-inside space-y-1 text-blue-300">
+                <li>Tela LCD de 8 polegadas</li>
+                <li>Streaming via Remote Play</li>
+                <li>Controles DualSense integrados</li>
+            </ul>
+        </section>
+
+        <!-- Card 4: PlayStation Network (PSN) / Conta -->
+        <section class="bg-gray-800 p-6 rounded-xl neon-glow border-2 border-blue-800 flex flex-col">
+            <h2 class="text-3xl font-bold mb-4 text-white">PlayStation Plus</h2>
+            <p class="text-gray-400 mb-4 flex-grow">
+                O serviço de assinatura essencial. Oferece jogos mensais, multijogador online e um extenso catálogo de títulos clássicos e modernos (com os planos Extra e Deluxe/Premium).
+            </p>
+            <div class="mb-4">
+                <!-- Imagem Placeholder da PSN/PS Plus -->
+                <img src="plus.jpg" alt="[Imagem do Logotipo PSN/PS Plus]" class="w-full h-auto rounded-lg object-cover">
+            </div>
+            <ul class="text-sm list-disc list-inside space-y-1 text-blue-300">
+                <li>Jogos mensais (Essential)</li>
+                <li>Catálogo de Jogos (Extra)</li>
+                <li>Clássicos e Testes de Jogos (Deluxe/Premium)</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="text-center mt-12 py-4 border-t border-blue-900/50">
+        <p class="text-gray-500 text-sm">
+            &copy; 2025 Informações Baseadas nos Lançamentos e Atualizações Recentes da PlayStation.
+        </p>
+    </footer>
+
+</body>
+</html>

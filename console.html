@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlayStation Legacy Store - Toda a História</title>
+    <!-- Carregando Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuração de fonte moderna */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e5e7eb; /* Fundo cinza suave */
+        }
+        /* Cor de destaque da marca PlayStation (Sony Blue) */
+        .ps-blue {
+            background-color: #0070d1;
+        }
+        .ps-blue-hover:hover {
+            background-color: #0056a8;
+        }
+        .text-ps-blue {
+            color: #0070d1;
+        }
+        /* Estilo para cards de produto com sombra e transição */
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        /* Efeito de destaque para consoles mais novos */
+        .new-gen-tag {
+            background: linear-gradient(90deg, #1d4ed8, #0070d1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Cabeçalho (Header) Fixo da Loja com Estilo Sony -->
+    <header class="bg-white shadow-lg sticky top-0 z-10 border-t-4 border-ps-blue">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo PlayStation (Simulado) -->
+            <div class="flex items-center space-x-2">
+                <svg class="w-8 h-8 text-ps-blue" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Icone de Controle Moderno -->
+                    <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 18a8 8 0 110-16 8 8 0 010 16z" fill="currentColor"/>
+                    <path d="M10 10h4v4h-4zM7 7h3v3H7zM14 7h3v3h-3zM7 14h3v3H7zM14 14h3v3h-3z" fill="currentColor"/>
+                </svg>
+                <h1 class="text-3xl font-extrabold text-gray-900">SONY <span class="text-ps-blue">PlayStation</span></h1>
+            </div>
+            
+            <!-- Botão de Carrinho/Busca (para mobile e desktop) -->
+            <button class="bg-ps-blue p-2 rounded-lg hover:bg-blue-600 transition duration-150 text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+    <a href="index.html" class="btn-voltar">
+        <span class="setinha">⬅</span>
+        Voltar
+    </a>
+    <!-- Seção Principal: Título e Filtros -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <section class="text-center mb-10">
+            <h2 class="text-4xl sm:text-5xl font-extrabold text-gray-800 mb-2">A História do PlayStation</h2>
+            <p class="text-xl text-gray-600">Desde o PS One original até a potência do PS5, explore todas as gerações.</p>
+        </section>
+
+        <!-- Grid de Produtos -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Os cards dos produtos serão inseridos aqui pelo JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- Rodapé (Footer) -->
+    <footer class="bg-gray-900 text-white py-8 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400 mb-4">&copy; 2025 Sony (Loja Fictícia). O legado do PlayStation continua.</p>
+            <div class="flex justify-center space-x-6 text-sm">
+                <a href="#" class="text-gray-400 hover:text-ps-blue transition duration-150">Termos e Condições</a>
+                <a href="#" class="text-gray-400 hover:text-ps-blue transition duration-150">Suporte</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script JavaScript para Carregar os Dados e Renderizar os Cards -->
+    <script>
+        // Dados completos dos consoles, incluindo versões e preços (valores simulados/históricos)
+        const consolesData = [
+            {
+                id: 5,
+                name: "PlayStation 5 (PS5)",
+                tag: "Geração Atual - 2020",
+                description: "O console de nova geração que redefine a velocidade e a imersão. Experiências 4K, ray tracing e o controle inovador DualSense.",
+                image: "ps5console.jpg",
+                versions: [
+                    { name: "Edição com Leitor de Disco (Padrão)", price: 4999.00, details: "Suporte a discos Blu-ray 4K. Máxima flexibilidade." },
+                    { name: "Edição Digital", price: 4499.00, details: "Foco total no digital. Design mais fino e otimizado." },
+                ],
+                features: ["SSD Ultrarrápido", "Ray Tracing", "4K a 120fps", "Controle DualSense", "Áudio 3D"],
+                stock: true
+            },
+            {
+                id: 4,
+                name: "PlayStation 4 (PS4)",
+                tag: "Aclamado - 2013",
+                description: "O console que trouxe jogos incríveis para milhões. Desfrute de uma vasta biblioteca de títulos premiados em HD e HDR.",
+                image: "ps4console.jpg",
+                versions: [
+                    { name: "PS4 Slim 1TB", price: 2300.00, details: "Versão compacta e eficiente com grande armazenamento." },
+                    { name: "PS4 Pro (Edição Limitada)", price: 3500.00, details: "Performance 4K aprimorada (Mock: Edição de Colecionador)." },
+                ],
+                features: ["HDR Habilitado", "PlayStation VR Suportado", "Share Play"],
+                stock: true
+            },
+            {
+                id: 3,
+                name: "PlayStation 3 (PS3)",
+                tag: "Edição de Colecionador - 2006",
+                description: "O console da sétima geração, famoso pelo seu drive Blu-ray e pela rede PlayStation Network. Um marco na história dos jogos online.",
+                image: "ps3console.jpg",
+                versions: [
+                    { name: "PS3 Super Slim 500GB", price: 1899.00, details: "Versão final, mais leve e confiável. (Preço Simulado de Relançamento)." },
+                    { name: "PS3 Fat (Original)", price: 2999.00, details: "Modelo de lançamento com retrocompatibilidade PS2 (Extremamente Raro)." },
+                ],
+                features: ["Drive Blu-ray", "Jogos Exclusivos (Uncharted, The Last of Us)"],
+                stock: false // Fora de estoque para simular raridade
+            },
+            {
+                id: 2,
+                name: "PlayStation 2 (PS2)",
+                tag: "O Mais Vendido - 2000",
+                description: "O console mais vendido de todos os tempos. Lançou a era do DVD e possui uma biblioteca de jogos inigualável, abrangendo todos os gêneros.",
+                image: "ps2console.jpg",
+                versions: [
+                    { name: "PS2 Slim (Edição Retro)", price: 1599.00, details: "Modelo compacto e funcional. (Preço Simulado de Colecionador)." },
+                    { name: "PS2 Original (Fat)", price: 1999.00, details: "A versão clássica do design vertical. (Extremamente Raro)." },
+                ],
+                features: ["Leitor de DVD", "Retrocompatibilidade com PS1", "Mais de 3.800 Jogos"],
+                stock: false
+            },
+            {
+                id: 1,
+                name: "PlayStation (PS One)",
+                tag: "A Lenda - 1994",
+                description: "O console que iniciou tudo. Pioneiro no uso de CD-ROM e gráficos 3D poligonais, responsável por mudar o cenário dos jogos para sempre.",
+                image: "ps1console.jpg",
+                versions: [
+                    { name: "PS One (Edição Clássica)", price: 1299.00, details: "O design compacto e branco, ideal para colecionadores. (Preço Simulado)." },
+                    { name: "PSX (Original Cinza)", price: 1499.00, details: "A caixa cinza que revolucionou o mundo. (Preço Simulado)." },
+                ],
+                features: ["Pioneiro em 3D", "Mídia CD-ROM", "J-RPG's Clássicos"],
+                stock: true
+            }
+        ];
+
+        const productGrid = document.getElementById('product-grid');
+
+        // Função para formatar o preço em Reais (BRL)
+        const formatPrice = (price) => {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL',
+            }).format(price);
+        };
+
+        // Função principal para renderizar os cards de produto
+        const renderProductCards = () => {
+            productGrid.innerHTML = ''; // Limpa o grid
+
+            // Ordena os consoles do mais novo para o mais antigo (PS5 -> PS1)
+            const sortedConsoles = consolesData.sort((a, b) => b.id - a.id);
+
+            sortedConsoles.forEach(consoleItem => {
+                // Determine o preço inicial para exibição
+                const initialPrice = consoleItem.versions.length > 0
+                    ? consoleItem.versions.sort((a, b) => a.price - b.price)[0].price
+                    : 0;
+
+                // Construção da lista de características (Features)
+                const featuresList = consoleItem.features.map(feature => `
+                    <li class="flex items-center text-sm text-gray-600">
+                        <svg class="w-4 h-4 mr-2 ${consoleItem.stock ? 'text-green-500' : 'text-gray-400'}" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        <span>${feature}</span>
+                    </li>
+                `).join('');
+
+                // Construção do bloco de Versões
+                const versionsHtml = consoleItem.versions.map(version => `
+                    <div class="mb-2 p-2 border border-gray-200 rounded-lg bg-gray-50">
+                        <p class="font-semibold text-gray-800">${version.name}</p>
+                        <p class="text-xs text-gray-500">${version.details}</p>
+                        <p class="text-xl font-extrabold text-ps-blue mt-1">${formatPrice(version.price)}</p>
+                    </div>
+                `).join('');
+
+                // Determina o texto e estilo do botão de acordo com o estoque
+                const buttonText = consoleItem.stock ? 'Comprar Agora' : 'Notificar Esgotado';
+                const buttonClass = consoleItem.stock
+                    ? 'ps-blue ps-blue-hover'
+                    : 'bg-gray-400 hover:bg-gray-500 cursor-not-allowed';
+
+                const cardHtml = `
+                    <div class="product-card bg-white rounded-xl shadow-xl overflow-hidden flex flex-col">
+                        
+                        <!-- Etiqueta de Destaque -->
+                        <span class="absolute top-0 right-0 ${consoleItem.id >= 4 ? 'new-gen-tag' : 'bg-gray-700'} text-white text-xs font-bold px-3 py-1 rounded-bl-lg">${consoleItem.tag}</span>
+
+                        <!-- Imagem do Produto (Placeholder) -->
+                        <div class="p-6 bg-gray-100 flex justify-center items-center h-64">
+                            <!--  -->
+                            <img 
+                                src="${consoleItem.image}" 
+                                alt="Imagem do console ${consoleItem.name}" 
+                                class="object-contain max-h-full w-auto rounded-lg"
+                                onerror="this.onerror=null; this.src='https://placehold.co/400x400/cccccc/333333?text=Console+${consoleItem.id}';"
+                            >
+                        </div>
+
+                        <!-- Detalhes do Produto -->
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-2xl font-extrabold text-gray-900 mb-2">${consoleItem.name}</h3>
+                            <p class="text-gray-500 mb-4 text-sm flex-grow">${consoleItem.description}</p>
+                            
+                            <!-- Preço de Partida (A partir de...) -->
+                            <div class="mb-4 pt-2 border-t border-gray-100">
+                                <span class="text-lg font-medium text-gray-700">A partir de:</span>
+                                <span class="text-3xl font-black text-red-600 ml-2">${formatPrice(initialPrice)}</span>
+                            </div>
+
+                            <!-- Versões e Preços -->
+                            <div class="mb-6">
+                                <h4 class="font-bold text-gray-800 mb-2 border-b border-gray-200 pb-1">Versões Disponíveis:</h4>
+                                ${versionsHtml}
+                            </div>
+
+                            <!-- Lista de Características -->
+                            <div class="mb-6">
+                                <h4 class="font-bold text-gray-800 mb-2 border-b border-gray-200 pb-1">Principais Recursos:</h4>
+                                <ul class="space-y-1 pl-4 list-disc">
+                                    ${featuresList}
+                                </ul>
+                            </div>
+
+                            <!-- Botão de Ação -->
+                            <div class="mt-auto">
+                                <button class="w-full text-white font-bold py-3 rounded-xl uppercase tracking-wider shadow-lg ${buttonClass}" ${consoleItem.stock ? '' : 'disabled'}>
+                                    ${buttonText}
+                                </button>
+                                ${!consoleItem.stock ? '<p class="text-xs text-red-500 mt-2 text-center">Edição de Colecionador: Produto Esgotado.</p>' : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                productGrid.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        };
+
+        // Garante que os cards sejam renderizados após o carregamento completo do DOM
+        window.onload = renderProductCards;
+
+    </script>
+</body>
+</html>

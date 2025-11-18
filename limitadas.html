@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlayStation: Edições Limitadas</title>
+    <!-- Carrega o Tailwind CSS CDN para estilização -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuração de fonte e cores para um tema escuro de videogame, agora com um toque de raridade (Roxo/Dourado) */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* Fundo escuro */
+            color: #e5e7eb; /* Texto claro */
+        }
+        /* Estilo para dar um efeito de brilho que remete a itens colecionáveis (Roxo/Dourado) */
+        .collectible-glow {
+            box-shadow: 0 0 10px rgba(128, 0, 128, 0.6), 0 0 20px rgba(255, 215, 0, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .collectible-glow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(128, 0, 128, 0.8), 0 0 30px rgba(255, 215, 0, 0.6);
+        }
+        .ps-limited {
+            color: #d4a700; /* Dourado */
+        }
+        .ps-subtitle {
+            color: #c084fc; /* Roxo suave */
+        }
+    </style>
+</head>
+<a href="index.html" class="btn-voltar">
+    <span class="setinha">⬅</span>
+    Voltar
+</a>
+<body class="p-4 sm:p-8">
+
+    <!-- Cabeçalho Principal -->
+    <header class="text-center mb-12">
+        <h1 class="text-5xl sm:text-7xl font-extrabold mb-4 uppercase tracking-widest ps-limited">
+            PlayStation: Edições Especiais
+        </h1>
+        <p class="text-xl sm:text-2xl ps-subtitle">
+            Consoles, Controles e Periféricos de Colecionador.
+        </p>
+        <div class="h-1 w-32 bg-purple-600 mx-auto mt-4 rounded-full collectible-glow"></div>
+    </header>
+
+    <!-- Container Principal dos Cards -->
+    <main class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- Card 1: PS5 Spider-Man 2 Limited Edition -->
+        <section class="bg-gray-800 p-6 rounded-xl collectible-glow border-2 border-purple-800 flex flex-col">
+            <h2 class="text-3xl font-bold mb-4 text-white">PS5 Spider-Man 2</h2>
+            <p class="text-gray-400 mb-4 flex-grow">
+                Uma das edições mais recentes e cobiçadas do PS5, apresentando o simbionte Venom tomando conta do console e do controle DualSense. Um item essencial para fãs da Marvel.
+            </p>
+            <div class="mb-4">
+                <!-- Imagem Placeholder do PS5 Spider-Man 2 -->
+                <img src="ps5aranha.jpg" alt="[Imagem do Console PlayStation 5 Edição Limitada Spider-Man 2]" class="w-full h-auto rounded-lg object-cover">
+            </div>
+            <ul class="text-sm list-disc list-inside space-y-1 text-yellow-300">
+                <li>Design de "simbionte Venom"</li>
+                <li>Inclui o jogo Marvel's Spider-Man 2</li>
+                <li>Detalhes exclusivos no controle</li>
+            </ul>
+        </section>
+
+        <!-- Card 2: DualSense God of War Ragnarök Limited Edition -->
+        <section class="bg-gray-800 p-6 rounded-xl collectible-glow border-2 border-purple-800 flex flex-col">
+            <h2 class="text-3xl font-bold mb-4 text-white">DualSense GoW Ragnarök</h2>
+            <p class="text-gray-400 mb-4 flex-grow">
+                Controle com design em dois tons (azul gelo e branco) e a estampa de um urso e um lobo (Kratos e Atreus), inspirados no mundo nórdico de God of War.
+            </p>
+            <div class="mb-4">
+                <!-- Imagem Placeholder do DualSense God of War -->
+                <img src="ragcontro.jpg" alt="[Imagem do Controle DualSense Edição Limitada God of War Ragnarök]" class="w-full h-auto rounded-lg object-cover">
+            </div>
+            <ul class="text-sm list-disc list-inside space-y-1 text-yellow-300">
+                <li>Esquema de cores Azul Gelo/Branco</li>
+                <li>Arte de Urso e Lobo no Touchpad</li>
+                <li>Item de colecionador raro</li>
+            </ul>
+        </section>
+
+        <!-- Card 3: Headset Pulse 3D Gray Camouflage -->
+        <section class="bg-gray-800 p-6 rounded-xl collectible-glow border-2 border-purple-800 flex flex-col">
+            <h2 class="text-3xl font-bold mb-4 text-white">Pulse 3D Camuflado</h2>
+            <p class="text-gray-400 mb-4 flex-grow">
+                Embora não seja uma edição atrelada a um jogo, esta versão do headset Pulse 3D com a estampa camuflada (Gray Camouflage) foi lançada em quantidades limitadas para combinar com os acessórios de cores especiais.
+            </p>
+            <div class="mb-4">
+                <!-- Imagem Placeholder do Headset Pulse 3D Camuflado -->
+                <img src="fone.jpg" alt="[Imagem do Headset Pulse 3D Camuflado Cinza]" class="w-full h-auto rounded-lg object-cover">
+            </div>
+            <ul class="text-sm list-disc list-inside space-y-1 text-yellow-300">
+                <li>Estampa camuflada cinza e preto</li>
+                <li>Áudio 3D otimizado para PS5</li>
+                <li>Lançamento exclusivo (série limitada)</li>
+            </ul>
+        </section>
+
+        <!-- Card 4: PS4 Pro 500 Million Limited Edition (Item Histórico) -->
+        <section class="bg-gray-800 p-6 rounded-xl collectible-glow border-2 border-purple-800 flex flex-col">
+            <h2 class="text-3xl font-bold mb-4 text-white">PS4 Pro 500 Milhões</h2>
+            <p class="text-gray-400 mb-4 flex-grow">
+                Celebrando a marca de 500 milhões de consoles PlayStation vendidos globalmente. Este PS4 Pro era translúcido, azul escuro, e tinha uma placa numerada, tornando-o extremamente valioso para colecionadores.
+            </p>
+            <div class="mb-4">
+                <!-- Imagem Placeholder do PS4 Pro 500M -->
+                <img src="ps4pro.jpg" alt="[Imagem do Console PS4 Pro Edição Limitada 500 Milhões]" class="w-full h-auto rounded-lg object-cover">
+            </div>
+            <ul class="text-sm list-disc list-inside space-y-1 text-yellow-300">
+                <li>Design translúcido azul</li>
+                <li>Placa de cobre numerada</li>
+                <li>Lançado em 2018 (apenas 50.000 unidades)</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="text-center mt-12 py-4 border-t border-purple-900/50">
+        <p class="text-gray-500 text-sm">
+            Os itens de edição limitada são raros e podem variar em disponibilidade e preço.
+        </p>
+    </footer>
+
+</body>
+</html>

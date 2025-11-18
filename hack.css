@@ -1,0 +1,34 @@
+body {
+    margin: 0;
+    overflow: hidden; /* Remove barras de rolagem */
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#matrix-canvas {
+    display: block;
+}
+
+#mensagem-final {
+    position: absolute;
+    font-family: 'Courier New', Courier, monospace; /* Fonte para o visual de "hacker" */
+    font-size: 8vw; /* Tamanho grande e responsivo */
+    color: #ff0000; /* Vermelho de terror/sangue */
+    text-shadow: 0 0 10px #ff0000, 0 0 20px #8b0000; /* Sombra para dar um efeito sinistro */
+    opacity: 0; /* Começa invisível */
+    transition: opacity 2s ease-in-out; /* Transição suave */
+    text-align: center;
+    z-index: 10; /* Fica por cima do canvas */
+    /* Efeito de "glitch" sutil */
+    animation: terror-glitch 0.5s infinite alternate steps(1);
+}
+
+/* Efeito de "glitch" */
+@keyframes terror-glitch {
+    0% { transform: translate(1px, 1px); }
+    50% { transform: translate(-1px, -2px); }
+    100% { transform: translate(2px, 0px); }
+}

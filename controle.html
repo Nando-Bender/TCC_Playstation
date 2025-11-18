@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlayStation Controller Store - A Evolução do Controle</title>
+    <!-- Carregando Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuração de fonte moderna e tema PlayStation */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Fundo muito claro */
+        }
+        /* Cor de destaque da marca PlayStation (Sony Blue) */
+        .ps-blue {
+            background-color: #0070d1;
+        }
+        .ps-blue-hover:hover {
+            background-color: #0056a8;
+        }
+        .text-ps-blue {
+            color: #0070d1;
+        }
+        /* Estilo para cards de produto com sombra e transição */
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .product-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        /* Etiqueta para controles modernos */
+        .modern-tag {
+            background: #22c55e; /* Verde de Disponibilidade */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Cabeçalho Fixo da Loja -->
+    <header class="bg-white shadow-lg sticky top-0 z-10 border-t-4 border-ps-blue">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo e Título -->
+            <div class="flex items-center space-x-2">
+                <svg class="w-8 h-8 text-ps-blue" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Icone de D-Pad (Mock) -->
+                    <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-1 5H9v2H7v2h2v2h2v2h2v-2h2v-2h-2v-2h-2V7h-2z" />
+                </svg>
+                <h1 class="text-3xl font-extrabold text-gray-900">EVOLUÇÃO <span class="text-ps-blue">Controller</span></h1>
+            </div>
+            
+            <!-- Botão de Ação -->
+            <button class="bg-ps-blue p-2 rounded-lg hover:bg-blue-600 transition duration-150 text-white font-medium">
+                Ver Acessórios
+            </button>
+        </div>
+    </header>
+    <a href="index.html" class="btn-voltar">
+        <span class="setinha">⬅</span>
+        Voltar
+    </a>
+    <!-- Seção Principal: Título e Introdução -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <section class="text-center mb-10">
+            <h2 class="text-4xl sm:text-5xl font-extrabold text-gray-800 mb-2">Dominando o Jogo</h2>
+            <p class="text-xl text-gray-600">Conheça os controles que definiram gerações, do clássico ao futuro.</p>
+        </section>
+
+        <!-- Grid de Produtos -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Os cards dos controles serão inseridos aqui pelo JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- Rodapé (Footer) -->
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400 mb-4">&copy; 2025 Sony Evolution. Todos os direitos reservados. DualSense e DualShock são marcas registradas.</p>
+        </div>
+    </footer>
+
+    <!-- Script JavaScript para Carregar os Dados e Renderizar os Cards -->
+    <script>
+        // Dados completos dos controles
+        const controllersData = [
+            {
+                id: 5,
+                name: "DualSense",
+                console: "PS5",
+                tag: "O Futuro da Imersão",
+                description: "Feedback tátil e gatilhos adaptáveis que reagem ao que acontece no jogo. Carregamento via USB-C e microfone embutido.",
+                image: "controps5.jpg",
+                versions: [
+                    { name: "Branco (Original)", price: 449.00, details: "A cor padrão da nova geração." },
+                    { name: "Midnight Black", price: 459.00, details: "Edição em preto fosco elegante." },
+                    { name: "DualSense Edge (Pro)", price: 1399.00, details: "Versão profissional e customizável com botões traseiros." }
+                ],
+                features: ["Feedback Tátil", "Gatilhos Adaptáveis", "USB-C", "Microfone Embutido"],
+                stock: true
+            },
+            {
+                id: 4,
+                name: "DualShock 4",
+                console: "PS4",
+                tag: "O Touchpad Inovador",
+                description: "Introduziu o sensor de luz, touchpad, e botão Share. Confortável e amplamente compatível.",
+                image: "controps4.jpg",
+                versions: [
+                    { name: "Jet Black (Padrão)", price: 349.00, details: "A versão mais vendida." },
+                    { name: "Wave Blue", price: 359.00, details: "Cor azul vibrante, Edição Limitada." },
+                ],
+                features: ["Touchpad Funcional", "Botão Share", "Barra de Luz LED", "Conexão Bluetooth"],
+                stock: true
+            },
+            {
+                id: 3,
+                name: "DualShock 3",
+                console: "PS3",
+                tag: "Vibração e Wireless",
+                description: "Trouxe de volta a vibração (ausente no Sixaxis inicial) e consolidou o formato ergonômico com conectividade Bluetooth.",
+                image: "controps3.jpg",
+                versions: [
+                    { name: "Black (Original)", price: 150.00, details: "Preço de Colecionador/Recondicionado." },
+                    { name: "Sixaxis (Sem Vibração)", price: 120.00, details: "Modelo de lançamento, mais leve, mas sem rumble." },
+                ],
+                features: ["Função Rumble (Vibração)", "Wireless (Bluetooth)", "Sensor de Movimento Sixaxis"],
+                stock: false
+            },
+            {
+                id: 2,
+                name: "DualShock 2",
+                console: "PS2",
+                tag: "Analógico Pressurizado",
+                description: "O primeiro a ter botões de ação e gatilhos sensíveis à pressão. Um design robusto e extremamente durável.",
+                image: "controps2.jpg",
+                versions: [
+                    { name: "Black (Padrão)", price: 90.00, details: "Disponível como item recondicionado." },
+                    { name: "Silver Edition", price: 110.00, details: "Cor prata metálica, item de colecionador." },
+                ],
+                features: ["Botões Sensíveis à Pressão", "Dois Analógicos", "Função Dual Shock"],
+                stock: true
+            },
+            {
+                id: 1,
+                name: "Dual Analog / Digital",
+                console: "PS1",
+                tag: "A Fundação",
+                description: "O controle que definiu o layout moderno. Lançado inicialmente sem analógicos (Digital) e depois com sticks (Dual Analog/Shock).",
+                image: "controps1.jpg",
+                versions: [
+                    { name: "Original (Digital)", price: 80.00, details: "Modelo sem sticks analógicos. Raridade." },
+                    { name: "DualShock (Primeira Versão)", price: 100.00, details: "Com vibração, mas sem o DualShock 2." },
+                ],
+                features: ["Layout de Botões Clássico (Símbolos)", "Design Ergonômico Inicial"],
+                stock: false
+            }
+        ];
+
+        const productGrid = document.getElementById('product-grid');
+
+        // Função para formatar o preço em Reais (BRL)
+        const formatPrice = (price) => {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL',
+            }).format(price);
+        };
+
+        // Função principal para renderizar os cards de produto
+        const renderProductCards = () => {
+            productGrid.innerHTML = ''; // Limpa o grid
+
+            // Ordena os controles do mais novo para o mais antigo (PS5 -> PS1)
+            const sortedControllers = controllersData.sort((a, b) => b.id - a.id);
+
+            sortedControllers.forEach(controllerItem => {
+                // Determine o preço inicial para exibição
+                const initialPrice = controllerItem.versions.length > 0
+                    ? controllerItem.versions.sort((a, b) => a.price - b.price)[0].price
+                    : 0;
+
+                // Construção da lista de características (Features)
+                const featuresList = controllerItem.features.map(feature => `
+                    <li class="flex items-center text-sm text-gray-600">
+                        <svg class="w-4 h-4 mr-2 text-ps-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span>${feature}</span>
+                    </li>
+                `).join('');
+
+                // Construção do bloco de Versões
+                const versionsHtml = controllerItem.versions.map(version => `
+                    <div class="mb-2 p-2 border border-gray-200 rounded-lg bg-gray-50">
+                        <p class="font-semibold text-gray-800">${version.name}</p>
+                        <p class="text-xs text-gray-500">${version.details}</p>
+                        <p class="text-xl font-extrabold text-red-600 mt-1">${formatPrice(version.price)}</p>
+                    </div>
+                `).join('');
+
+                // Determina o texto e estilo do botão de acordo com o estoque
+                const buttonText = controllerItem.stock ? 'Adicionar ao Carrinho' : 'Item de Coleção (Esgotado)';
+                const buttonClass = controllerItem.stock
+                    ? 'ps-blue ps-blue-hover'
+                    : 'bg-gray-400 hover:bg-gray-500 cursor-not-allowed';
+
+                const cardHtml = `
+                    <div class="product-card bg-white rounded-xl shadow-xl overflow-hidden flex flex-col">
+                        
+                        <!-- Etiqueta de Destaque -->
+                        <span class="absolute top-0 right-0 p-2 text-xs font-bold rounded-bl-lg ${controllerItem.stock ? 'modern-tag text-white' : 'bg-red-500 text-white'}">
+                            ${controllerItem.tag}
+                        </span>
+                        <span class="absolute top-0 left-0 bg-gray-700 text-white text-xs font-bold px-3 py-1 rounded-br-lg">
+                            Console: ${controllerItem.console}
+                        </span>
+
+                        <!-- Imagem do Produto (Placeholder) -->
+                        <div class="p-6 bg-gray-100 flex justify-center items-center h-64">
+                            <!--  -->
+                            <img 
+                                src="${controllerItem.image}" 
+                                alt="Imagem do controle ${controllerItem.name}" 
+                                class="object-contain max-h-full w-auto rounded-lg"
+                                onerror="this.onerror=null; this.src='https://placehold.co/400x400/cccccc/333333?text=Controle+${controllerItem.console}';"
+                            >
+                        </div>
+
+                        <!-- Detalhes do Produto -->
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-3xl font-extrabold text-gray-900 mb-2">${controllerItem.name}</h3>
+                            <p class="text-gray-500 mb-4 text-sm flex-grow">${controllerItem.description}</p>
+                            
+                            <!-- Preço de Partida -->
+                            <div class="mb-4 pt-2 border-t border-gray-100">
+                                <span class="text-lg font-medium text-gray-700">Preço Base:</span>
+                                <span class="text-3xl font-black text-ps-blue ml-2">${formatPrice(initialPrice)}</span>
+                            </div>
+
+                            <!-- Versões e Preços -->
+                            <div class="mb-6">
+                                <h4 class="font-bold text-gray-800 mb-2 border-b border-gray-200 pb-1">Versões Disponíveis:</h4>
+                                ${versionsHtml}
+                            </div>
+
+                            <!-- Lista de Características -->
+                            <div class="mb-6">
+                                <h4 class="font-bold text-gray-800 mb-2 border-b border-gray-200 pb-1">Inovações Chave:</h4>
+                                <ul class="space-y-1 pl-4 list-disc">
+                                    ${featuresList}
+                                </ul>
+                            </div>
+
+                            <!-- Botão de Ação -->
+                            <div class="mt-auto">
+                                <button class="w-full text-white font-bold py-3 rounded-xl uppercase tracking-wider shadow-lg ${buttonClass}" ${controllerItem.stock ? '' : 'disabled'}>
+                                    ${buttonText}
+                                </button>
+                                ${!controllerItem.stock ? '<p class="text-xs text-red-500 mt-2 text-center">Produto de colecionador, difícil de encontrar.</p>' : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                productGrid.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        };
+
+        // Garante que os cards sejam renderizados após o carregamento completo do DOM
+        window.onload = renderProductCards;
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Processando Dados Ultra-Secretos...</title>
+    <link rel="stylesheet" href="hack.css">
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden; /* Remove barras de rolagem */
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        #matrix-canvas {
+            display: block;
+        }
+
+        #mensagem-final {
+            position: absolute;
+            font-family: 'Courier New', Courier, monospace; /* Fonte para o visual de "hacker" */
+            font-size: 8vw; /* Tamanho grande e responsivo */
+            color: #ff0000; /* Vermelho de terror/sangue */
+            text-shadow: 0 0 10px #ff0000, 0 0 20px #8b0000; /* Sombra para dar um efeito sinistro */
+            opacity: 0; /* Começa invisível */
+            transition: opacity 2s ease-in-out; /* Transição suave */
+            text-align: center;
+            z-index: 10; /* Fica por cima do canvas */
+            /* Efeito de "glitch" sutil */
+            animation: terror-glitch 0.5s infinite alternate steps(1);
+        }
+
+        /* Efeito de "glitch" */
+        @keyframes terror-glitch {
+            0% { transform: translate(1px, 1px); }
+            50% { transform: translate(-1px, -2px); }
+            100% { transform: translate(2px, 0px); }
+        }
+
+    </style>
+</head>
+<a href="index.html" class="btn-voltar">
+    <span class="setinha">⬅</span>
+    Voltar
+</a>
+<body>
+
+    <canvas id="matrix-canvas"></canvas>
+
+    <div id="mensagem-final">
+        TROSLAGEM
+    </div>
+
+    <script>
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        // Configura o canvas para o tamanho total da janela
+        let w = canvas.width = window.innerWidth;
+        let h = canvas.height = window.innerHeight;
+
+        // Caracteres que cairão (Katakana, Binário, Letras Aleatórias)
+        const str = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン0123456789ABCDEFGHJIKLMNOPQRSTUVWXYZ';
+        const matrix_chars = str.split('');
+
+        const font_size = 18;
+        const columns = w / font_size; // Número de colunas
+        // Array com a posição Y de cada "gota" (inicialmente 1 para cada coluna)
+        let drops = [];
+        for (let x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+
+        // --- Variáveis de Controle ---
+        let frame_rate = 30; // 30ms (cerca de 33 FPS)
+        let contagem_frames = 0;
+        const frames_para_troll = 300; // Tempo até a trolagem (300 frames * 30ms = 9 segundos)
+
+        // Função principal de desenho
+        function draw() {
+            // 1. Cria um retângulo preto com baixa opacidade para o rastro das letras
+            // O 0.05 é a opacidade - quanto menor, maior o rastro.
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, w, h);
+
+            // 2. Configura a fonte para as letras caindo
+            ctx.fillStyle = '#0F0'; // Cor verde de hacker
+            ctx.font = font_size + 'px monospace';
+
+            // 3. Desenha os caracteres
+            for (let i = 0; i < drops.length; i++) {
+                // Seleciona um caractere aleatório
+                const text = matrix_chars[Math.floor(Math.random() * matrix_chars.length)];
+
+                // Desenha o caractere na posição (X, Y)
+                // i * font_size é a posição X da coluna
+                // drops[i] * font_size é a posição Y atual da gota
+                ctx.fillText(text, i * font_size, drops[i] * font_size);
+
+                // Se a gota atingir o chão (ou além), ela volta para o topo
+                if (drops[i] * font_size > h && Math.random() > 0.975) {
+                    drops[i] = 0; // Volta para o topo
+                }
+
+                // Incrementa a posição Y da gota
+                drops[i]++;
+            }
+        }
+
+        // Função para mostrar a trolagem
+        function showTroll() {
+            const canvasElement = document.getElementById('matrix-canvas');
+            const mensagemElement = document.getElementById('mensagem-final');
+
+            // 1. Para a animação da "chuva de código"
+            clearInterval(animationInterval);
+
+            // 2. Esconde o canvas (ou o deixa transparente)
+            canvasElement.style.opacity = '0';
+            canvasElement.style.transition = 'opacity 2s ease-out';
+
+            // 3. Mostra a mensagem de trolagem
+            mensagemElement.style.opacity = '1';
+        }
+
+        // Loop da Animação
+        function loop() {
+            if (contagem_frames < frames_para_troll) {
+                draw();
+                contagem_frames++;
+            } else {
+                showTroll();
+            }
+        }
+
+        // Inicia o loop da animação
+        let animationInterval = setInterval(loop, frame_rate);
+
+        // Adapta a animação se a janela for redimensionada
+        window.addEventListener('resize', () => {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+            // Recalcula o número de colunas, mas mantém o estado das gotas para um efeito melhor
+            const new_columns = w / font_size;
+            if (new_columns > drops.length) {
+                for (let x = drops.length; x < new_columns; x++) {
+                    drops[x] = 1; // Adiciona novas colunas
+                }
+            }
+            // Não é estritamente necessário resetar, pois `draw()` irá desenhar apenas no tamanho do canvas.
+        });
+
+    </script>
+</body>
+</html>

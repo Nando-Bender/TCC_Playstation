@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabeçalho com Menu e Ícones</title>
+
+    <!-- Importa os ícones do Font Awesome -->
+    <!-- Essa biblioteca possui vários ícones prontos que podem ser usados com <i class="..."> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"&gt;>
+
+    <style>
+        body {
+            background-image: url("fundo.png");
+            background-repeat: no-repeat;
+            background-size: 110%;
+        }
+    </style>
+
+    <!-- Arquivo CSS externo onde você vai estilizar o cabeçalho -->
+    <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   
+<!-- Cabeçalho da página -->
+<header class="cabecalho">
+   
+    <!-- Container do lado esquerdo: logo + menu -->
+    <div class="container-esquerda">
+
+        <!-- Logo do site -->
+        <img src="Playstation.png" alt="Logo" class="logo">
+
+        <!-- Menu principal -->
+        <ul class="lista-menu">
+
+            <!-- ITEM 1: Programação -->
+            <li>
+                <!-- Ícone de código (fas = sólido, fa-code = ícone de código) -->
+                <a href="#"><i class="fas fa-code"></i> OPl</a>
+
+                <!-- Submenu com linguagens -->
+                <ul>
+                    <!-- Ícone do Python (fab = marcas, fa-python = logo Python) -->
+                    <li><a href="roms.html"><i class="fab fa-python"></i> Roms e ISO</a></li>
+                    <!-- Ícone do Java -->
+                    <li><a href="memory.html"><i class="fa-solid fa-floppy-disk"></i> Memory Card</a></li>
+                    <!-- Ícone do JavaScript -->
+                    <li><a href="hack.html"><i class="fa-solid fa-folder-open"></i> Pen Drive</a></li>
+                </ul>
+            </li>
+
+            <!-- ITEM 2: Front-end -->
+            <li>
+                <!-- Ícone laptop/código -->
+                <a href="#"><i class="fa-solid fa-gamepad"></i> Games</a>
+                <ul>
+                    <li><a href="conta.html"><i class="fas fa-cloud"></i>Conta Psn</a></li>
+                    <li><a href="dvd.html"><i class="fa-solid fa-compact-disc"></i> DVD</a></li>
+                    <li><a href="desbloqueio.html"><i class="fab fa-react"></i> Desbloqueio</a></li>
+                </ul>
+            </li>
+
+            <!-- ITEM 3: Infraestrutura -->
+            <li>
+                <a href="#"><i class="fas fa-briefcase"></i> Loja</a>
+                <ul>
+                    <li><a href="console.html"><i class="fas fa-network-wired"></i> Consoles</a></li>
+                    <li><a href="controle.html"><i class="fa-solid fa-tower-broadcast"></i> Controles</a></li>
+                </ul>
+            </li>
+
+            <!-- ITEM 4: Business -->
+            <li>
+                <a href="#"><i class="fas fa-server"></i> Versões</a>
+                <ul>
+                    <li><a href="atualizadas.html"><i class="fas fa-chart-line"></i> Atualizada</a></li>
+                    <li><a href="limitadas.html"><i class="fab fa-css3-alt"></i> Limitadas</a></li>
+                </ul>
+            </li>
+
+            <!-- ITEM 5: Design & UX -->
+            <li>
+                <a href="#"><i class="fas fa-pencil-ruler"></i> Mais...</a>
+                <ul>
+                    <li><a href="personalizaçao.html"><i class="fas fa-paint-brush"></i> Personalização</a></li>
+                    <li><a href="peças.html"><i class="fas fa-handshake"></i> Peças</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Container do lado direito: ícones de atalho -->
+    <div class="container-direita">
+        <!-- Ícone de coração -->
+        <a href="#"><i class="fas fa-heart"></i></a>
+        <!-- Ícone de home -->
+        <a href="#"><i class="fas fa-home"></i></a>
+        <!-- Ícone de usuário -->
+        <a href="#"><i class="fas fa-user"></i></a>
+    </div>
+</header>
+
+<main class="conteudo">
+    <section class="introducao">
+        <img src="Sony - Copia.jpg" alt="Imagem">
+        <p>                                   </p>
+        <h2>Com o passar dos anos a empresa "Sony" criou videogames que fizeram parte da vida de muitos adolescentes e entrou para a história como um dos maiores passatempos. </h2>
+    </section>
+
+<section class="beneficos">
+   <h2>Quais são os consoles?</h2>
+   <ul>
+      <li>PlayStation (PS1): Lançado em 1994 no Japão e em 1995 na América do Norte e Europa.</li>
+      <li>PlayStation 2 (PS2): Lançado em 2000.</li>
+      <li>PlayStation 3 (PS3): Lançado em 2006.</li>
+      <li>PlayStation 4 (PS4): Lançado em 2013.</li>
+      <li>PlayStation 5 (PS5): Lançado em 2020.</li>
+   </ul>
+
+</section>
+
+<section class="recursos">
+    <h2>Consoles Que Fizeram Sucesso</h2>
+    <div class="cards">
+        <div class="card">
+        <img src="Play1.png" alt="python">
+        <h3>Primeiro console</h3>
+        <p>O PlayStation 1 (PS1) foi um console de videogame lançado pela Sony Computer Entertainment em 1994 no Japão e em 1995 na América do Norte e Europa. Ele marcou a entrada da Sony no mercado de videogames e rapidamente se tornou um fenômeno global.</p>
+        <a href="ps1.html">Saiba mais</a>
+    </div>
+<div class="card">
+    <img src="Play2.png" alt="HTML">
+    <h3>O Clássico</h3>
+    <p>O PlayStation 2 (PS2), lançado pela Sony em 2000, é o console de videogame mais vendido de todos os tempos. Ele foi um sucesso estrondoso, consolidando a liderança da Sony no mercado e definindo uma nova era para os videogames.</p>
+    <a href="ps2.html">Saiba mais</a>
+</div>
+<div class="card">
+    <img src="Play5.png" alt="sla">
+    <h3>Último Console</h3>
+    <p>O PlayStation 5 (PS5) é o mais recente console da Sony, lançado em novembro de 2020. Ele chegou ao mercado em meio a uma pandemia global e enfrentou desafios de produção e distribuição, mas rapidamente se tornou um grande sucesso, dando continuidade ao legado da família PlayStation.</p>
+    <a href="ps5.html">Saiba mais</a>
+</div>
+    </div>
+</section>
+</main>
+<footer class="rodape">
+    <div class="container-rodape">
+        <p>&copy; 2025 - Todos os direitos reservados.</p>
+        <ul class="links-rodape">
+            <li><a href="#">Política de Privacidade</a></li>
+            <li><a href="#">Termos de Uso</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+    </div>
+</footer>
+</body>
+</html>

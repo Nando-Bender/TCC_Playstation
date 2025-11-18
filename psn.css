@@ -1,0 +1,147 @@
+/* Estilos Globais e Fundo PS5 */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #000000;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden; /* Importante para o efeito de fundo */
+}
+
+/* Efeito de Fundo Animado (Simulando o "Orb" do PS5) */
+.ps5-background-orb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Gradientes radiais para criar o efeito de luz azul sutil */
+    background: radial-gradient(circle at 15% 15%, rgba(0, 102, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(0, 51, 153, 0.1) 0%, transparent 35%);
+    animation: pulse-orb 15s infinite alternate ease-in-out;
+    z-index: 0;
+}
+
+/* Animação para o fundo: pulsação sutil */
+@keyframes pulse-orb {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.1);
+    }
+}
+
+/* Container Principal do Menu */
+.psn-container {
+    position: relative;
+    z-index: 10; /* Fica acima do fundo */
+    padding: 30px;
+    background: rgba(18, 18, 18, 0.85); /* Fundo semi-transparente escuro */
+    border-radius: 20px; /* Cantos Arredondados estilo PS5 */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    width: 90%;
+    max-width: 800px;
+    backdrop-filter: blur(8px); /* Efeito de vidro (moderno/PS5) */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Título Principal */
+h1 {
+    font-size: 2.5em;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #007bff; /* Azul vibrante da marca PlayStation */
+    text-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+}
+
+/* Área de Perfil */
+.perfil-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    background-color: #333;
+    border-radius: 50%;
+    margin-right: 20px;
+    border: 3px solid #007bff;
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2em;
+}
+
+.username {
+    font-size: 1.8em;
+    font-weight: bold;
+}
+
+.psn-id {
+    color: #aaa;
+    font-size: 0.9em;
+}
+
+/* Menu de Opções (Botões e Links) */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.menu-item {
+    background-color: rgba(30, 30, 30, 0.7);
+    padding: 20px;
+    border-radius: 12px; /* Cantos arredondados */
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid transparent;
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Efeito Hover (Foco/Seleção no PS5) */
+.menu-item:hover {
+    background-color: rgba(45, 45, 45, 0.9);
+    transform: translateY(-5px); /* Leve elevação */
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.4), 0 0 15px #007bff inset;
+    border-color: #007bff;
+}
+
+.menu-item span {
+    display: block;
+    margin-top: 10px;
+    font-size: 1.1em;
+}
+
+/* Ícones simples */
+.icon {
+    font-size: 2em;
+    color: #007bff;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Rodapé de Status (Opcional) */
+.status-footer {
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    font-size: 0.85em;
+    color: #aaa;
+}
